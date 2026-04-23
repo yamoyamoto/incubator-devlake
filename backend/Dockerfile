@@ -153,7 +153,10 @@ RUN python3 -m pip install --no-cache --upgrade pip setuptools && \
     python3 -m pip install --upgrade pip
 
 # Setup Python Poetry package manager
-RUN curl -sSL https://install.python-poetry.org | python3 -
+# Pin to 2.2.1 because the latest Poetry (2.3.4 as of 2026-04) does not install
+# cleanly on the base's Python 3.9. This mirrors upstream/main, which introduced
+# the same pin after v1.0.3-beta10 was cut.
+RUN curl -sSL https://install.python-poetry.org | python3 - --version 2.2.1
 ENV PATH="$PATH:/app/.local/bin"
 
 # Build Python plugins, make sure the scripts has execute permission
